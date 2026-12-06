@@ -1,67 +1,50 @@
-# AirCast
+# AirCast: AirPlay to Chromecast for Mac
 
-A small macOS menu bar app that lets your iPhone, iPad or Mac play AirPlay audio on Chromecast and Google Home
-speakers. Your Cast devices show up as AirPlay speakers while the app runs.
+**A free macOS menu bar app that turns every Chromecast, Google Home, Nest speaker and Google Cast TV on your
+network into an AirPlay speaker.** Pick it from the AirPlay menu on your iPhone, iPad or Mac and play music
+from Apple Music, Spotify, YouTube, podcasts or any app that supports AirPlay.
 
-It's a front end for `aircast` from [AirConnect](https://github.com/philippe44/AirConnect) by philippe44, which
-does the actual bridging. The app runs that binary for you and keeps it running.
-
-## Features
-
-- Start, stop and restart the bridge from the menu bar, with its status in the menu bar icon.
-- **Devices** window: scan for Cast devices, rename them (the names your iPhone shows in the AirPlay menu) and
-  turn them on or off. A rescan adds new devices and keeps your names.
-- Restarts the bridge on its own if it crashes, and stops retrying after 3 crashes in 2 minutes.
-- **Logs & Diagnostics** window with the bridge's live log.
-- Launch at login and start the bridge when the app opens.
-- Universal: Apple silicon and Intel, macOS 13 Ventura or later.
+> **Powered by [AirConnect](https://github.com/philippe44/AirConnect) by [philippe44](https://github.com/philippe44).**
+> AirConnect does all the hard work: AirPlay to Google Cast bridging, audio streaming and device discovery.
+> AirCast is only a small Mac wrapper around AirConnect's `aircast`, adding a menu bar icon and a settings
+> window. If AirCast is useful to you, please star and support [AirConnect](https://github.com/philippe44/AirConnect).
 
 ## Install
 
-1. Download `AirCast-x.y.z.dmg` from [Releases](../../releases) and drag AirCast to Applications.
-2. Open it. Allow **Local Network** access when macOS asks; without it no devices are found.
-3. Choose **Devices… → Rescan**, then pick a speaker from AirPlay on your iPhone.
+1. Download the latest `AirCast-x.y.z.dmg` from [Releases](https://github.com/yerenutku/aircast/releases/latest).
+2. Drag **AirCast** to **Applications** and open it.
+3. Click **Allow** when macOS asks for Local Network access.
+4. Your Cast devices now show up in the AirPlay menu on your iPhone, iPad and Mac.
 
-The Mac and the speakers must be on the same network. VPNs, firewalls and endpoint-security software can block
-device discovery (mDNS, UDP 5353).
+Works on macOS 13 Ventura or later, on Apple silicon and Intel Macs. Your Mac and speakers need to be on the
+same Wi-Fi network, and the Mac has to stay awake while you stream.
 
-Settings live in `~/Library/Application Support/AirCastMenuBar/config.xml` (aircast's own format; the app
-writes `config.xml.bak` before each change).
+## What it does
+
+- Runs AirConnect in the background, with no Terminal needed.
+- Rename your speakers or hide the ones you don't use.
+- Restarts the bridge on its own if it stops.
+- Starts at login.
+
+Have Sonos or other UPnP/DLNA speakers? AirConnect's `airupnp` covers those; AirCast only handles Google Cast
+devices.
 
 ## Build from source
-
-Needs Xcode (for the Swift toolchain with the SwiftUI macros).
 
 ```bash
 ./build.sh
 open build/AirCast.app
 ```
 
-`build.sh` downloads the AirConnect release once, checks the aircast binaries against pinned SHA-256 hashes and
-builds a universal, ad-hoc signed `build/AirCast.app`. To use an AirConnect release you already unpacked:
-`AIRCONNECT_DIR=/path/to/it ./build.sh`.
+Needs Xcode. Signed releases are made with `./scripts/release.sh`.
 
-`Package.swift` is there so Xcode can open the project. `build.sh` calls `swiftc` directly.
+## Credits and license
 
-## Releasing
+All the AirPlay and Chromecast work is done by [AirConnect](https://github.com/philippe44/AirConnect) by
+philippe44, bundled unmodified. Thank you for years of great work on it.
 
-Needs a Developer ID Application certificate and a `notarytool` keychain profile (see the top of
-[scripts/release.sh](scripts/release.sh)).
+AirCast's own code is [MIT](LICENSE). The bundled AirConnect binary is distributed under GPL-3.0; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for its license and source.
 
-```bash
-./scripts/release.sh --check
-./scripts/release.sh
-```
-
-That builds, signs, notarizes and staples `build/release/AirCast-x.y.z.dmg`, then prints the `git tag` and
-`gh release create` commands to publish it. Bump `CFBundleShortVersionString` and `CFBundleVersion` in
-[Resources/Info.plist](Resources/Info.plist) first.
-
-## License
-
-AirCast is MIT licensed ([LICENSE](LICENSE)). The bundled `aircast` binary is distributed under the GPL-3.0
-terms it declares, with its source at AirConnect's `1.12.4` tag. See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Not affiliated with Apple, Google or the AirConnect project. AirPlay is a trademark of Apple Inc.; Chromecast
-and Google Home are trademarks of Google LLC.
+Not affiliated with Apple or Google. AirPlay is a trademark of Apple Inc.; Chromecast, Google Home, Google Cast
+and Nest are trademarks of Google LLC.
