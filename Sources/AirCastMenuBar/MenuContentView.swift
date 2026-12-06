@@ -35,6 +35,9 @@ struct MenuContentView: View {
             get: { loginItem.isEnabled },
             set: { loginItem.setEnabled($0) }
         ))
+        if loginItem.needsApproval {
+            Button("Allow Launch at Login in System Settings…") { loginItem.openLoginItemsSettings() }
+        }
         Toggle("Start Bridge When App Opens", isOn: $autoStart)
 
         Divider()

@@ -30,7 +30,8 @@ open build/AirCast.app
   auto-restarts after unexpected exits (gives up after 3 crashes in 2 minutes).
 - `ConfigXMLStore.swift`: edits `config.xml` with `XMLDocument`, changing only the touched element.
   Rescans merge new devices in by `<udn>` and never overwrite existing names. Writes `config.xml.bak` first.
-- `LoginItemController.swift`: `SMAppService.mainApp`.
+- `LoginItemController.swift`: `SMAppService.mainApp`. Failures show an alert; `.requiresApproval` opens
+  System Settings → Login Items. Status is re-read whenever the menu opens.
 - Views: `MenuContentView`, `DevicesView` (rename / enable), `LogViewerView` (diagnostics + log).
 - Runtime data: `~/Library/Application Support/AirCastMenuBar/` (`config.xml`, `.bak`, `scan.xml`).
   Logs are kept in memory only (last 2000 lines), shown in the Logs & Diagnostics window.
@@ -52,4 +53,6 @@ and the tag in the notices.
   That is a bug in the binary; the app works around it with auto-restart.
 - Endpoint-security network filters can drop aircast's mDNS packets. Don't try to bypass them; the app only
   shows troubleshooting text when a scan finds nothing.
+- Rebuilding `build/AirCast.app` while that copy is running breaks its login item registration
+  (BTM: "URL for audit token not found", "Register ... rejected by BTM"). Quit and relaunch after a rebuild.
 - In zsh, `log` is a shell builtin; use `/usr/bin/log show ...` for the unified log.

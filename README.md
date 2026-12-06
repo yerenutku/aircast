@@ -19,12 +19,25 @@ from Apple Music, Spotify, YouTube, podcasts or any app that supports AirPlay.
 Works on macOS 13 Ventura or later, on Apple silicon and Intel Macs. Your Mac and speakers need to be on the
 same Wi-Fi network, and the Mac has to stay awake while you stream.
 
-## What it does
+## Features
 
-- Runs AirConnect in the background, with no Terminal needed.
-- Rename your speakers or hide the ones you don't use.
-- Restarts the bridge on its own if it stops.
-- Starts at login.
+- **Every Cast device becomes an AirPlay speaker:** Chromecast, Chromecast Audio, Google Home, Nest speakers
+  and Google Cast TVs.
+- **Speaker groups too:** your Google Home speaker groups show up as one AirPlay speaker, so a whole-house
+  group plays in sync.
+- **Rename devices:** choose the name your iPhone shows in the AirPlay menu.
+- **Turn devices on or off:** hide the ones you never use.
+- **Rescan:** finds new speakers and keeps the names you've set.
+- **Runs in the menu bar:** start, stop and restart the bridge, with no Terminal needed.
+- **Restarts the bridge on its own** if it stops.
+- **Launch at login.**
+- **Logs & Diagnostics window** for when something doesn't show up.
+- **Universal app:** Apple silicon and Intel, signed and notarized by Apple.
+
+<p>
+  <img src="docs/menu.png" alt="AirCast menu bar menu: bridge status, Stop Bridge, Rescan Devices, Devices, Logs and Diagnostics, Launch at Login" width="320">
+  <img src="docs/devices.png" alt="AirCast Devices window listing Chromecast and Google Home speakers and a speaker group, each with a name and on/off checkbox" width="480">
+</p>
 
 Have Sonos or other UPnP/DLNA speakers? AirConnect's `airupnp` covers those; AirCast only handles Google Cast
 devices.
