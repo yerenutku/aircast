@@ -1,0 +1,81 @@
+import AppKit
+import SwiftUI
+
+enum WindowID {
+    static let devices = "devices"
+    static let logs = "logs"
+}
+
+enum Prefs {
+    static let autoStartBridge = "autoStartBridge"
+}
+
+final class AppModel {
+    static let shared = AppModel()
+
+    let logs = LogStore()
+    let loginItem = LoginItemController()
+    let config: ConfigXMLStore
+    let bridge: AirCastProcessController
+
+    private init() {
+        let fileManager = FileManager.default
+        let supportDir = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("AirCastMenuBar", isDirectory: true)
+        try? fileManager.createDirectory(at: supportDir, withIntermediateDirectories: true)
+
+        let configURL = supportDir.appendingPathComponent("config.xml")
+        var seeded = false
+        if !fileManager.fileExists(atPath: configURL.path),
+           let seed = Bundle.main.url(forResource: "seed-config", withExtension: "xml") {
+            seeded = (try? fileManager.copyItem(at: seed, to: configURL)) != nil
+        }
+
+        config = ConfigXMLStore(url: configURL)
+        bridge = AirCastProcessController(logs: logs, config: config, workDir: supportDir)
+        if seeded {
+            logs.append("Imported starting config.xml with \(config.devices.count) devices", source: .app)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.accessory)
+        let autoStart = UserDefaults.standard.object(forKey: Prefs.autoStartBridge) as? Bool ?? true
+        if autoStart { AppModel.shared.bridge.start() }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AppModel.shared.bridge.terminateForAppQuit()
+    }
+}
+
+@main
+struct AirCastMenuBarApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @ObservedObject private var bridge = AppModel.shared.bridge
+
+    var body: some Scene {
+        MenuBarExtra {
+            MenuContentView(bridge: AppModel.shared.bridge, loginItem: AppModel.shared.loginItem)
+        } label: {
+            Image(systemName: bridge.isScanning ? "arrow.triangle.2.circlepath" : bridge.status.symbolName)
+        }
+
+        Window("Devices", id: WindowID.devices) {
+            DevicesView(bridge: AppModel.shared.bridge, config: AppModel.shared.config)
+        }
+        .defaultSize(width: 520, height: 440)
+
+        Window("Logs & Diagnostics", id: WindowID.logs) {
+            LogViewerView(
+                bridge: AppModel.shared.bridge,
+                logs: AppModel.shared.logs,
+                config: AppModel.shared.config,
+                loginItem: AppModel.shared.loginItem
+            )
+        }
+        .defaultSize(width: 780, height: 560)
+    }
+}

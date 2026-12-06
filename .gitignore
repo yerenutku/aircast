@@ -1,0 +1,11 @@
+build/
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+.DS_Store
+
+# Personal settings and data that must never be published
+scripts/release.local
+config.xml
+config.xml.bak
+seed-config.xml

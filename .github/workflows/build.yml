@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: build/airconnect-*
+          key: airconnect-${{ hashFiles('build.sh') }}
+      - run: ./build.sh
+      - name: Check the bundle
+        run: |
+          lipo -archs build/AirCast.app/Contents/MacOS/AirCastMenuBar
+          lipo -archs build/AirCast.app/Contents/MacOS/aircast
+          codesign --verify --strict --deep build/AirCast.app
