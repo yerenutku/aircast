@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>AirCast</string>
+	<string>AirConnectMac</string>
 	<key>CFBundleExecutable</key>
-	<string>AirCastMenuBar</string>
+	<string>AirConnectMacMenuBar</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.yerenutku.aircast</string>
+	<string>com.yeulabs.airconnectmac</string>
 	<key>CFBundleName</key>
-	<string>AirCast</string>
+	<string>AirConnectMac</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -29,7 +29,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>AirCast needs local network access to find your Chromecast and Google Home devices and stream AirPlay audio to them.</string>
+	<string>AirConnectMac needs local network access to find your Chromecast and Google Home devices and stream AirPlay audio to them.</string>
 	<key>NSSupportsSuddenTermination</key>
 	<false/>
 </dict>

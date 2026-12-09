@@ -17,6 +17,6 @@ jobs:
       - run: ./build.sh
       - name: Check the bundle
         run: |
-          lipo -archs build/AirCast.app/Contents/MacOS/AirCastMenuBar
-          lipo -archs build/AirCast.app/Contents/MacOS/aircast
-          codesign --verify --strict --deep build/AirCast.app
+          lipo -archs build/AirConnectMac.app/Contents/MacOS/AirConnectMacMenuBar
+          lipo -archs build/AirConnectMac.app/Contents/MacOS/aircast
+          codesign --verify --strict --deep build/AirConnectMac.app

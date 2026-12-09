@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/AirCast.app: a universal (arm64 + x86_64) menu bar app with a universal aircast binary
+# Builds build/AirConnectMac.app: a universal (arm64 + x86_64) menu bar app with a universal aircast binary
 # inside, ad-hoc signed with the hardened runtime for local use. scripts/release.sh re-signs it for release.
 #
 #   ./build.sh
@@ -14,7 +14,7 @@ AIRCONNECT_URL="https://github.com/philippe44/AirConnect/releases/download/$AIRC
 SHA256_arm64="19b29cc8119c8fb9e26c0a25bb56871c98d800d5a452749a6e3957ec81511333"
 SHA256_x86_64="8ffed04dcfa680a7e01a7232f309d91166c752c6b6c00522e11b3f788d37fff7"
 
-APP="build/AirCast.app"
+APP="build/AirConnectMac.app"
 CACHE="build/airconnect-$AIRCONNECT_VERSION"
 # Use the static builds: the dynamic aircast-macos-* builds abort on start unless Homebrew OpenSSL is installed.
 ARCHS=(arm64 x86_64)
@@ -68,10 +68,10 @@ echo "▸ Compiling"
 for arch in "${ARCHS[@]}"; do
     xcrun swiftc -O -parse-as-library -swift-version 5 \
         -target "$arch-apple-macos13.0" -sdk "$SDK" \
-        Sources/AirCastMenuBar/*.swift \
-        -o "build/obj/AirCastMenuBar-$arch"
+        Sources/AirConnectMacMenuBar/*.swift \
+        -o "build/obj/AirConnectMacMenuBar-$arch"
 done
-lipo -create build/obj/AirCastMenuBar-* -output "$APP/Contents/MacOS/AirCastMenuBar"
+lipo -create build/obj/AirConnectMacMenuBar-* -output "$APP/Contents/MacOS/AirConnectMacMenuBar"
 # Helper executables belong in Contents/MacOS, where codesign and notarization treat them as code.
 lipo -create "$CACHE"/aircast-macos-*-static -output "$APP/Contents/MacOS/aircast"
 chmod +x "$APP/Contents/MacOS/aircast"
@@ -92,4 +92,4 @@ xattr -cr "$APP"
 codesign --force --options runtime --sign - "$APP/Contents/MacOS/aircast"
 codesign --force --options runtime --sign - "$APP"
 
-echo "✔ Built $APP ($(lipo -archs "$APP/Contents/MacOS/AirCastMenuBar"))"
+echo "✔ Built $APP ($(lipo -archs "$APP/Contents/MacOS/AirConnectMacMenuBar"))"

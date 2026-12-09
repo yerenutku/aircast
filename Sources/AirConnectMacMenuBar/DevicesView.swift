@@ -132,7 +132,7 @@ struct TroubleshootingView: View {
                     .font(.headline)
                 Text("• Make sure this Mac and your Cast devices are on the same Wi-Fi network.")
                 Text("• Firewall, VPN, or endpoint-security software can block device discovery (mDNS, UDP port 5353).")
-                Text("• Check System Settings → Privacy & Security → Local Network and allow AirCast if it's listed.")
+                Text("• Check System Settings → Privacy & Security → Local Network and allow AirConnectMac if it's listed.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

@@ -8,7 +8,7 @@ struct MenuContentView: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Text("AirCast: \(bridge.status.title)")
+        Text("AirConnectMac: \(bridge.status.title)")
         if bridge.isScanning {
             Text("Scanning for devices…")
         }
@@ -42,7 +42,7 @@ struct MenuContentView: View {
 
         Divider()
 
-        Button("Quit AirCast") { NSApp.terminate(nil) }
+        Button("Quit AirConnectMac") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
 

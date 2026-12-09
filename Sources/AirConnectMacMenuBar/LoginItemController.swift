@@ -66,7 +66,7 @@ final class LoginItemController: ObservableObject {
         alert.messageText = enabling ? "Couldn't turn on Launch at Login" : "Couldn't turn off Launch at Login"
         var info = message
         if enabling && !Bundle.main.bundlePath.hasPrefix("/Applications/") {
-            info += "\n\nMove AirCast to the Applications folder, open it from there and try again."
+            info += "\n\nMove AirConnectMac to the Applications folder, open it from there and try again."
         }
         info += "\n\nYou can also manage it in System Settings → General → Login Items."
         alert.informativeText = info

@@ -1,4 +1,4 @@
-# AirCast menu bar app
+# AirConnectMac menu bar app
 
 A macOS menu bar app (SwiftUI `MenuBarExtra`, macOS 13+) that wraps the precompiled `aircast` binary from
 AirConnect 1.12.4, so a Mac can bridge AirPlay to Chromecast / Google Home speakers. This repo has no AirConnect
@@ -7,8 +7,8 @@ source; the app only drives the binary through CLI flags, its `config.xml`, and 
 ## Build, run, release
 
 ```
-./build.sh                  # universal build/AirCast.app, ad-hoc signed with hardened runtime
-open build/AirCast.app
+./build.sh                  # universal build/AirConnectMac.app, ad-hoc signed with hardened runtime
+open build/AirConnectMac.app
 ./scripts/release.sh        # Developer ID + notarized DMG in build/release/ (--check, --unsigned)
 ```
 
@@ -25,7 +25,7 @@ open build/AirCast.app
 
 ## Layout
 
-- `Sources/AirCastMenuBar/AirCastProcessController.swift`: launches the bridge (`-x <config> -Z -k`) and
+- `Sources/AirConnectMacMenuBar/AirCastProcessController.swift`: launches the bridge (`-x <config> -Z -k`) and
   discovery scans (`-i scan.xml -Z -k`, stopped after 20 s), parses `adding renderer (...)` log lines,
   auto-restarts after unexpected exits (gives up after 3 crashes in 2 minutes).
 - `ConfigXMLStore.swift`: edits `config.xml` with `XMLDocument`, changing only the touched element.
@@ -33,7 +33,8 @@ open build/AirCast.app
 - `LoginItemController.swift`: `SMAppService.mainApp`. Failures show an alert; `.requiresApproval` opens
   System Settings → Login Items. Status is re-read whenever the menu opens.
 - Views: `MenuContentView`, `DevicesView` (rename / enable), `LogViewerView` (diagnostics + log).
-- Runtime data: `~/Library/Application Support/AirCastMenuBar/` (`config.xml`, `.bak`, `scan.xml`).
+- Runtime data: `~/Library/Application Support/AirConnectMac/` (`config.xml`, `.bak`, `scan.xml`).
+  1.0.x (named AirCast) used `AirCastMenuBar/`; the app moves that folder over on first launch.
   Logs are kept in memory only (last 2000 lines), shown in the Logs & Diagnostics window.
 
 ## Licensing
@@ -53,6 +54,6 @@ and the tag in the notices.
   That is a bug in the binary; the app works around it with auto-restart.
 - Endpoint-security network filters can drop aircast's mDNS packets. Don't try to bypass them; the app only
   shows troubleshooting text when a scan finds nothing.
-- Rebuilding `build/AirCast.app` while that copy is running breaks its login item registration
+- Rebuilding `build/AirConnectMac.app` while that copy is running breaks its login item registration
   (BTM: "URL for audit token not found", "Register ... rejected by BTM"). Quit and relaunch after a rebuild.
 - In zsh, `log` is a shell builtin; use `/usr/bin/log show ...` for the unified log.

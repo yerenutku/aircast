@@ -20,8 +20,15 @@ final class AppModel {
 
     private init() {
         let fileManager = FileManager.default
-        let supportDir = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("AirCastMenuBar", isDirectory: true)
+        let supportRoot = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let supportDir = supportRoot.appendingPathComponent("AirConnectMac", isDirectory: true)
+        // Versions up to 1.0.1 (named AirCast) kept their data in "AirCastMenuBar"; move it over once
+        // so device names and settings carry across the rename.
+        let legacyDir = supportRoot.appendingPathComponent("AirCastMenuBar", isDirectory: true)
+        var migrated = false
+        if !fileManager.fileExists(atPath: supportDir.path), fileManager.fileExists(atPath: legacyDir.path) {
+            migrated = (try? fileManager.moveItem(at: legacyDir, to: supportDir)) != nil
+        }
         try? fileManager.createDirectory(at: supportDir, withIntermediateDirectories: true)
 
         let configURL = supportDir.appendingPathComponent("config.xml")
@@ -33,6 +40,9 @@ final class AppModel {
 
         config = ConfigXMLStore(url: configURL)
         bridge = AirCastProcessController(logs: logs, config: config, workDir: supportDir)
+        if migrated {
+            logs.append("Moved settings from \(legacyDir.path) to \(supportDir.path)", source: .app)
+        }
         if seeded {
             logs.append("Imported starting config.xml with \(config.devices.count) devices", source: .app)
         }
@@ -52,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct AirCastMenuBarApp: App {
+struct AirConnectMacMenuBarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @ObservedObject private var bridge = AppModel.shared.bridge
 

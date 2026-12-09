@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "AirCastMenuBar",
+    name: "AirConnectMacMenuBar",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "AirCastMenuBar", path: "Sources/AirCastMenuBar")
+        .executableTarget(name: "AirConnectMacMenuBar", path: "Sources/AirConnectMacMenuBar")
     ]
 )

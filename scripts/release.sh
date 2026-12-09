@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a signed, notarized and stapled build/release/AirCast-X.Y.Z.dmg for a GitHub release.
+# Builds a signed, notarized and stapled build/release/AirConnectMac-X.Y.Z.dmg for a GitHub release.
 #
 #   ./scripts/release.sh            full release: Developer ID signing, notarization, stapling
 #   ./scripts/release.sh --check    only report whether this Mac is ready to release
@@ -19,10 +19,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$ROOT/scripts/release.local" ] && source "$ROOT/scripts/release.local"
 
 NOTARY_PROFILE="${NOTARY_PROFILE:-aircast}"
-APP="$ROOT/build/AirCast.app"
+APP="$ROOT/build/AirConnectMac.app"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$ROOT/Resources/Info.plist")"
 OUT="$ROOT/build/release"
-DMG="$OUT/AirCast-$VERSION.dmg"
+DMG="$OUT/AirConnectMac-$VERSION.dmg"
 MODE="${1:-release}"
 
 identity_line() {
@@ -51,9 +51,9 @@ make_dmg() {
   local stage="$OUT/dmg"
   rm -rf "$stage" "$DMG"
   mkdir -p "$stage"
-  ditto "$APP" "$stage/AirCast.app"
+  ditto "$APP" "$stage/AirConnectMac.app"
   ln -s /Applications "$stage/Applications"
-  hdiutil create -quiet -volname "AirCast $VERSION" -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$DMG"
+  hdiutil create -quiet -volname "AirConnectMac $VERSION" -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$DMG"
   rm -rf "$stage"
 }
 
@@ -119,7 +119,7 @@ codesign --force --options runtime --timestamp --sign "$ID" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 # Notarize the app itself first and staple it, so a copy dragged out of the DMG also opens offline.
-ZIP="$OUT/AirCast-$VERSION.zip"
+ZIP="$OUT/AirConnectMac-$VERSION.zip"
 ditto -c -k --keepParent "$APP" "$ZIP"
 notarize "$ZIP"
 xcrun stapler staple -q "$APP"
@@ -138,4 +138,4 @@ echo "✔ $DMG"
 echo
 echo "Publish it with:"
 echo "  git tag v$VERSION && git push origin v$VERSION"
-echo "  gh release create v$VERSION \"$DMG\" \"$DMG.sha256\" --title \"AirCast $VERSION\" --notes-file RELEASE_NOTES.md"
+echo "  gh release create v$VERSION \"$DMG\" \"$DMG.sha256\" --title \"AirConnectMac $VERSION\" --notes-file RELEASE_NOTES.md"
