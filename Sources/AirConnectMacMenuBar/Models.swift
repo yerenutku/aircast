@@ -13,11 +13,12 @@ enum AirCastStatus: Equatable {
         }
     }
 
-    var symbolName: String {
+    /// Menu bar artwork in Contents/Resources (MenuBar*.png, 1x/2x/3x). Errors keep an SF Symbol so they stand out.
+    var menuBarImageName: String? {
         switch self {
-        case .running: return "antenna.radiowaves.left.and.right"
-        case .stopped: return "antenna.radiowaves.left.and.right.slash"
-        case .error: return "exclamationmark.triangle"
+        case .running: return "MenuBarActive"
+        case .stopped: return "MenuBarInactive"
+        case .error: return nil
         }
     }
 }

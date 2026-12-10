@@ -79,6 +79,7 @@ rm -rf build/obj
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp LICENSE THIRD_PARTY_NOTICES.md LICENSES/GPL-3.0.txt "$APP/Contents/Resources/"
+cp Resources/AppIcon.icns Resources/MenuBar/*.png "$APP/Contents/Resources/"
 if [ -n "${SEED_CONFIG:-}" ]; then
     cp "$SEED_CONFIG" "$APP/Contents/Resources/seed-config.xml"
     echo "! Bundled $SEED_CONFIG as the starting config: don't distribute this build"

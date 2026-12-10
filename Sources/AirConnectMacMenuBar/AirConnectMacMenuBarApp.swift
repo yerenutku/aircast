@@ -70,7 +70,7 @@ struct AirConnectMacMenuBarApp: App {
         MenuBarExtra {
             MenuContentView(bridge: AppModel.shared.bridge, loginItem: AppModel.shared.loginItem)
         } label: {
-            Image(systemName: bridge.isScanning ? "arrow.triangle.2.circlepath" : bridge.status.symbolName)
+            menuBarIcon
         }
 
         Window("Devices", id: WindowID.devices) {
@@ -87,5 +87,21 @@ struct AirConnectMacMenuBarApp: App {
             )
         }
         .defaultSize(width: 780, height: 560)
+    }
+
+    @ViewBuilder private var menuBarIcon: some View {
+        let name = bridge.isScanning ? "MenuBarDefault" : bridge.status.menuBarImageName
+        if let name, let image = Self.templateImage(name) {
+            Image(nsImage: image)
+        } else {
+            Image(systemName: "exclamationmark.triangle")
+        }
+    }
+
+    /// Loads name.png plus its @2x/@3x variants from the bundle as one template image, so macOS tints it.
+    private static func templateImage(_ name: String) -> NSImage? {
+        guard let image = Bundle.main.image(forResource: name) else { return nil }
+        image.isTemplate = true
+        return image
     }
 }

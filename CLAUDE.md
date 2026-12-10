@@ -32,6 +32,10 @@ open build/AirConnectMac.app
   Rescans merge new devices in by `<udn>` and never overwrite existing names. Writes `config.xml.bak` first.
 - `LoginItemController.swift`: `SMAppService.mainApp`. Failures show an alert; `.requiresApproval` opens
   System Settings → Login Items. Status is re-read whenever the menu opens.
+- Icons: `Resources/AppIcon.icns` (`CFBundleIconFile`) and `Resources/MenuBar/MenuBar{Default,Active,Inactive}`
+  PNGs (1x/2x/3x), copied flat into `Contents/Resources` by `build.sh` (no asset catalog, since there's no `actool`
+  step). Loaded with `Bundle.main.image(forResource:)` as template images: Active = running, Inactive = stopped,
+  Default = scanning; errors use the `exclamationmark.triangle` SF Symbol.
 - Views: `MenuContentView`, `DevicesView` (rename / enable), `LogViewerView` (diagnostics + log).
 - Runtime data: `~/Library/Application Support/AirConnectMac/` (`config.xml`, `.bak`, `scan.xml`).
   1.0.x (named AirCast) used `AirCastMenuBar/`; the app moves that folder over on first launch.
